@@ -20,7 +20,7 @@ AND EXISTS (
         AND EXISTS (
             SELECT 1
             FROM Н_УЧЕНИКИ AS у2
-            WHERE у2.ЧЛВК_ИД = другой.ИДs
+            WHERE у2.ЧЛВК_ИД = другой.ИД
         )
 )
 ORDER BY л.ИМЯ, л.ИД;
