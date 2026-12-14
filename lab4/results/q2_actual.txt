@@ -1,0 +1,21 @@
+Nested Loop  (cost=0.85..24.63 rows=1 width=14) (actual time=0.021..0.021 rows=0.00 loops=1)
+  Join Filter: (p."ИД" = o."ЧЛВК_ИД")
+  Buffers: shared hit=5
+  ->  Nested Loop  (cost=0.57..16.32 rows=1 width=18) (actual time=0.020..0.021 rows=0.00 loops=1)
+        Buffers: shared hit=5
+        ->  Index Scan using "УЧЕН_НАЧ_I" on "Н_УЧЕНИКИ" u  (cost=0.29..8.00 rows=1 width=12) (actual time=0.020..0.020 rows=0.00 loops=1)
+              Index Cond: ("НАЧАЛО" > '2011-11-21'::date)
+              Index Searches: 1
+              Buffers: shared hit=5
+        ->  Index Scan using "ОБУЧ_ЧЛВК_FK_I" on "Н_ОБУЧЕНИЯ" o  (cost=0.28..8.30 rows=1 width=14) (never executed)
+              Index Cond: (("ЧЛВК_ИД" = u."ЧЛВК_ИД") AND ("ЧЛВК_ИД" > 163276))
+              Filter: (u."ВИД_ОБУЧ_ИД" = "ВИД_ОБУЧ_ИД")
+              Index Searches: 0
+  ->  Index Scan using "ЧЛВК_PK" on "Н_ЛЮДИ" p  (cost=0.28..8.30 rows=1 width=4) (never executed)
+        Index Cond: ("ИД" = u."ЧЛВК_ИД")
+        Filter: (("ФАМИЛИЯ")::text = 'Афанасьев'::text)
+        Index Searches: 0
+Planning:
+  Buffers: shared hit=322
+Planning Time: 1.708 ms
+Execution Time: 0.066 ms

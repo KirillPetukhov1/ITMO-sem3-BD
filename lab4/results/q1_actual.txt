@@ -1,0 +1,20 @@
+Nested Loop  (cost=827.49..6648.30 rows=60357 width=12) (actual time=1.324..17.695 rows=30466.00 loops=1)
+  Buffers: shared hit=3064
+  ->  Seq Scan on "Н_ТИПЫ_ВЕДОМОСТЕЙ" t  (cost=0.00..1.04 rows=1 width=4) (actual time=0.036..0.039 rows=2.00 loops=1)
+        Filter: ("ИД" > 1)
+        Rows Removed by Filter: 1
+        Buffers: shared hit=1
+  ->  Bitmap Heap Scan on "Н_ВЕДОМОСТИ" v  (cost=827.49..6043.69 rows=60357 width=12) (actual time=0.846..6.149 rows=15233.00 loops=2)
+        Recheck Cond: (t."ИД" = "ТВ_ИД")
+        Filter: ("ЧЛВК_ИД" > 117219)
+        Rows Removed by Filter: 538
+        Heap Blocks: exact=3032
+        Buffers: shared hit=3063
+        ->  Bitmap Index Scan on "ВЕД_ТВ_FK_I"  (cost=0.00..812.40 rows=74147 width=0) (actual time=0.659..0.659 rows=15771.50 loops=2)
+              Index Cond: ("ТВ_ИД" = t."ИД")
+              Index Searches: 2
+              Buffers: shared hit=31
+Planning:
+  Buffers: shared hit=331
+Planning Time: 1.379 ms
+Execution Time: 19.484 ms
